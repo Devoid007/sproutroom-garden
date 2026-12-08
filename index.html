@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f5ee"><title>Sproutroom — Our shared garden</title><meta name="description" content="A shared plant care journal."></head>
+<body>
+<header><div class="bar"><a class="brand" href="#today" aria-label="Sproutroom home"><span class="brandmark">❧</span>Sproutroom<span class="period">.</span></a><nav aria-label="Garden navigation"></nav><div id="account"></div></div></header>
+<main id="main"><p>Opening the garden…</p></main>
+<nav class="mobile-nav" aria-label="Mobile garden navigation"></nav>
+<dialog id="editor"><div id="editor-body"></div></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<style>:root{color-scheme:light;--paper:#f7f7f0;--ink:#213c32;--soft:#607066;--border:#d9ded2;--green:#214e3c;--lime:#dbe996;--white:#fffef9;font-family:"DM Sans","Avenir Next",Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:16px}*{box-sizing:border-box}body{margin:0;min-height:100vh}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer;color:inherit}button:disabled{opacity:.6;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b4692c;outline-offset:3px}header{border-bottom:1px solid var(--border);background:var(--white)}.bar,main{width:min(1120px,calc(100% - 80px));margin:auto}.bar{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font:600 32px/1 Georgia,serif;letter-spacing:-2.1px;display:flex;align-items:center}.brandmark{display:grid;place-items:center;background:var(--green);color:var(--lime);width:36px;height:36px;border-radius:11px;font:36px/.8 Georgia;transform:rotate(-8deg);margin-right:10px}.period{color:#86a24b}.bar nav,.mobile-nav{display:flex;gap:4px}.navlink,.btn,.link,.small{display:inline-flex;gap:8px;align-items:center;justify-content:center}.navlink{font-size:14px;padding:11px 17px;border-radius:30px;font-weight:650}.navlink.active{background:#e7eedc;color:#285537}.ic{font-size:17px;font-family:Arial,sans-serif;line-height:1}.btn,.small,.link{border:0;font-weight:650}.btn,.small{background:var(--green);color:white;border-radius:24px;padding:12px 18px;font-size:14px;min-height:43px}.small{background:#edf1e3;color:var(--ink)}.link{background:transparent;color:var(--green);padding:8px 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}.outline{border:1px solid var(--border);background:transparent;color:var(--ink)}main{padding:31px 0 70px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#203f31;color:#f4f4dc;padding:38px 40px;min-height:232px;display:flex;align-items:center;border-radius:20px}.hero canvas{position:absolute;inset:0 0 0 auto;height:100%;width:50%;z-index:-1}.hero-text{max-width:62%}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#566b57}.hero .eyebrow{color:#c8da79}.hero h1,.page-head h1{font:normal clamp(44px,5.5vw,70px)/1.04 Georgia,serif;letter-spacing:-.058em;margin:16px 0 12px}.hero p{margin:0;font-size:16px;line-height:1.6;color:#e0e7ce}.samplebar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 16px;color:var(--soft);font-size:14px}.samplebar strong{color:var(--green)}.samplebar .link{padding:3px 0;margin-left:auto}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 16px}.section-head h2,.panel h2,.dialog-title{font:normal 32px/1.12 Georgia,serif;letter-spacing:-.045em;margin:0}.columns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:28px;align-items:start}.panel,.row,.plant-card{background:var(--white);border:1px solid var(--border);border-radius:16px}.panel{padding:23px}.task-list,.garden-list{display:grid;gap:9px}.row{display:flex;align-items:flex-start;gap:12px;padding:17px}.check{width:30px;height:30px;flex:none;border:1.5px solid #a2ad97;background:transparent;color:white;border-radius:50%;font-size:18px;position:relative}.check:after{content:'';position:absolute;inset:-8px}.done .check{background:var(--green);border-color:var(--green)}.done .task-name{text-decoration:line-through;color:var(--soft)}.task-name,.plant-name{display:block;font-weight:700;font-size:16px;line-height:1.35}.detail,.muted{color:var(--soft);line-height:1.5;font-size:14px}.detail{margin:4px 0}.row small{font-size:13px;color:var(--soft)}.count{color:var(--soft);font-size:14px}.plant-card{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:10px}.thumb{display:block;object-fit:cover;width:69px;height:69px;border-radius:9px;background:#d8dfbf;flex:none}.plant-card .next{margin-left:auto;margin-right:7px;color:var(--soft);font-size:19px}.side-bottom{margin-top:13px}.progress{height:5px;background:#e7e9dc;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:#668451}.page-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:15px 0 26px}.page-head h1{margin:10px 0 0}.plant-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.plant-grid .plant-card{display:block;padding:10px 10px 18px}.plant-grid .thumb{width:100%;height:165px;margin-bottom:13px}.plant-grid .plant-name,.plant-grid .muted{margin-left:5px}.plant-grid .next{display:none}.empty{padding:24px;background:var(--white);border:1px dashed var(--border);border-radius:14px;line-height:1.55}.report{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}.mobile-nav{display:none}dialog{background:var(--paper);color:var(--ink);border:1px solid var(--border);padding:25px;border-radius:18px;width:min(450px,calc(100% - 24px));max-height:88dvh;box-shadow:0 20px 90px #152b3433}dialog::backdrop{background:#142e2466}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.close{background:transparent;border:1px solid var(--border);width:40px;height:40px;border-radius:50%;font-size:22px}.field{display:grid;gap:6px;margin:15px 0;font-size:14px;font-weight:650}.field input,.field select{width:100%;min-height:44px;padding:10px;border:1px solid #b5bfae;border-radius:8px;color:var(--ink);background:var(--white);font-weight:400}.cover{width:100%;height:180px;object-fit:cover;border-radius:13px}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.error{color:#973d27;line-height:1.5}.hint{font-size:13px;color:var(--soft)}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);color:white;background:var(--green);border-radius:15px;padding:12px 18px;z-index:8;max-width:90%;width:max-content}#notice:empty{display:none}.report-card{max-width:780px}.account-area{display:grid;gap:15px}.account-area p{margin:0}.account-area hr{border:0;border-top:1px solid var(--border);width:100%}
+@media(max-width:760px){.columns{grid-template-columns:1fr;gap:0}.bar,main{width:calc(100% - 32px)}.bar{height:65px}.brand{font-size:28px}.brandmark{width:31px;height:31px;font-size:30px}.bar nav{display:none}.mobile-nav{position:fixed;bottom:0;left:0;width:100%;z-index:4;justify-content:space-evenly;background:var(--white);border-top:1px solid var(--border);padding:6px 8px max(7px,env(safe-area-inset-bottom))}.mobile-nav .navlink{flex:1;flex-direction:column;border-radius:12px;gap:4px;padding:7px 6px;font-size:12px}.mobile-nav .ic{font-size:19px}main{padding:17px 0 95px}.hero{padding:25px 20px;min-height:203px;border-radius:16px}.hero-text{max-width:68%}.hero h1{font-size:45px}.hero p{font-size:14px}.hero canvas{width:40%}.hero .eyebrow{font-size:11px}.samplebar{font-size:12px}.samplebar .link{font-size:13px}.section-head{margin:25px 0 12px}.section-head h2{font-size:29px}.row{padding:15px 12px}.panel{padding:17px}.plant-grid{grid-template-columns:1fr 1fr;gap:9px}.plant-grid .thumb{height:125px}.plant-grid .plant-name{font-size:15px}#notice{bottom:81px}.page-head h1{font-size:42px}}@media(max-width:370px){.samplebar span{display:none}.hero h1{font-size:40px}.hero-text{max-width:73%}}
+</style><script>const main = document.querySelector('main');
+const editor = document.querySelector('#editor');
+const body = document.querySelector('#editor-body');
+const html = value => String(value ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateKey = () => new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+const calendarDate = () => new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',weekday:'long',month:'long',day:'numeric'}).format(new Date());
+const samples = {
+ basil:{name:'Sweet basil',water:'Check the soil surface. Water when it starts to dry, and let excess drain.',light:'Give it a bright spot with morning sun.',interval:1},
+ pothos:{name:'Golden pothos',water:'Let the top few centimetres of soil dry before watering thoroughly.',light:'Place in bright, indirect light.',interval:3},
+ snake:{name:'Snake plant',water:'Allow the potting mix to dry throughout before watering.',light:'Provide bright, indirect light.',interval:7}
+};
+function sampleState(){
+ const plants = Object.keys(samples).map((profile,i)=>({id:String(i+1),profile,name:['Kitchen basil','Golden pothos','Snake plant'][i],photo:''}));
+ return {user:{name:'Sample gardener'},plants,profiles:samples,tasks:[
+ {id:'a',plantId:'1',title:'Check the soil',detail:samples.basil.water},
+ {id:'b',plantId:'2',title:'Check the light',detail:samples.pothos.light},
+ {id:'c',plantId:'3',title:'Inspect the leaves',detail:'Check both sides of the leaves for spots or pests.'}
+ ].map(t=>({...t,date:dateKey(),doneBy:null})),calendar:false,analysis:false,report:''};
+}
+let state, demo=false, events, listening=false, noticeTimer, sample, refreshId=0;
+const views={today:['▤','Today'],plants:['❧','Plants'],report:['▥','Report']};
+const current = () => Object.hasOwn(views,location.hash.slice(1)) ? location.hash.slice(1) : 'today';
+const link = (v) => '<a class="navlink '+(v===current()?'active':'')+'" '+(v===current()?'aria-current="page"':'')+' href="#'+v+'"><span class="ic" aria-hidden="true">'+views[v][0]+'</span>'+views[v][1]+'</a>';
+const action = (name,label,cls='btn') => '<button type="button" class="'+cls+'" data-do="'+name+'">'+label+'</button>';
+const plantById = id => state.plants.find(p=>String(p.id)===String(id));
+const profileOf = plant => state.profiles[plant.profile] || {};
+async function api(path,data){
+ if (window.google?.script?.run) {
+   return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).gardenRequest(path,data || {}));
+ }
+ const r=await fetch(path,{method:data===undefined?'GET':'POST',headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data),credentials:'same-origin',cache:'no-store'});
+ const result=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(typeof result.error==='string'?result.error:'The garden could not be updated. Please try again.'),{status:r.status});
+ return result;
+}
+function toast(msg){const n=document.querySelector('#notice');n.textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.textContent='',4500)}
+async function refresh(){
+ const id=++refreshId;
+ try {const result=await api('/api/state');if(id!==refreshId)return;if(!result.user || !result.profiles || !Array.isArray(result.tasks))throw new Error('Invalid garden response');state=result;demo=false;connect();}
+ catch(e){if(id!==refreshId)return;if(e.status!==401 && !demo){main.innerHTML='<div class="empty"><strong>Your garden is unavailable.</strong><p>Check your connection and try again.</p>'+action('retry','Retry')+' '+action('preview','Explore sample','outline small')+'</div>';return}startSample();}
+ render();
+}
+function startSample(){sample ||= sampleState();state=sample;demo=true;events?.close();events=null;listening=false;}
+let polling=false;
+function connect(){if(window.google?.script?.run) {
+ listening=true;
+ if(!polling){polling=true; const poll=async()=>{try{if(!document.hidden && !demo)await refresh()}finally{setTimeout(poll,12000)}};setTimeout(poll,12000)}
+ return;
+}if(events)return;events=new EventSource('/api/events');events.addEventListener('change',refresh);events.onopen=()=>{listening=true;if(!demo)render()};events.onerror=()=>{listening=false;if(!demo)render()};}
+function nav(){document.querySelectorAll('nav').forEach(n=>n.innerHTML=Object.keys(views).map(link).join(''));document.querySelector('#account').innerHTML=demo?(window.gardenURL ? '<a class="small" target="_top" href="'+html(window.gardenURL)+'">Open shared garden</a>' : ''):action('account',html(state.user.name)+' ▾','small');}
+function thumbnail(p,cls='thumb'){return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo||'')||/^\/(?!\/)/.test(p.photo||'')?'<img class="'+cls+'" src="'+html(p.photo)+'" alt="'+html(p.name)+'">':'<canvas aria-hidden="true" class="'+cls+'" data-art="'+html(p.profile)+'"></canvas>';}
+function card(p){return '<button class="plant-card" data-plant="'+html(p.id)+'">'+thumbnail(p)+'<span><span class="plant-name">'+html(p.name)+'</span><span class="muted">'+html(profileOf(p).name||p.profile)+'</span></span><span aria-hidden="true" class="next">›</span></button>';}
+function dueTasks(){return state.tasks.filter(t=>t.date===dateKey()||(t.date<dateKey()&&!t.doneBy)).sort((a,b)=>Number(!!a.doneBy)-Number(!!b.doneBy)||String(a.date).localeCompare(String(b.date)));}
+function task(t){const p=plantById(t.plantId);return '<div class="row '+(t.doneBy?'done':'')+'"><button class="check" data-task="'+html(t.id)+'" aria-pressed="'+!!t.doneBy+'" aria-label="'+html((t.doneBy?'Reopen ':'Complete ')+t.title+' for '+(p?.name||'plant'))+'">'+(t.doneBy?'✓':'')+'</button><div><span class="task-name">'+html(t.title)+'</span><p class="detail">'+html(t.detail)+'</p><small>'+html(p?.name||'Plant')+(t.doneBy?' · Done by '+html(t.doneBy):t.date<dateKey()?' · Due '+html(t.date):'')+'</small></div></div>';}
+function today(){
+ const tasks=dueTasks(),done=tasks.filter(t=>t.doneBy).length;
+ return '<section class="hero"><div class="hero-text"><div class="eyebrow">'+html(calendarDate())+' · Manila</div><h1>Garden journal</h1><p>'+(!tasks.length?'Your garden has no checks due today.':tasks.length===done?'Everything is checked off for today.':(tasks.length-done)+' care '+(tasks.length-done===1?'check':'checks')+' to tend to today.')+'</p></div><canvas data-art="hero" aria-hidden="true"></canvas></section><div class="columns"><section><div class="section-head"><h2>Care checklist</h2><span class="count">'+done+' of '+tasks.length+' done</span></div>'+ (tasks.length?'<div class="progress"><i style="width:'+done/tasks.length*100+'%"></i></div><div class="task-list" style="margin-top:12px">'+tasks.map(task).join('')+'</div>':'<div class="empty">'+(state.plants.length?'You’re all caught up.':'Add your first plant to start its care checklist.')+'</div>')+'</section><section><div class="section-head"><h2>Our plants</h2>'+action('add','＋ Add plant','small')+'</div><div class="garden-list">'+(state.plants.slice(0,3).map(card).join('')||'<div class="empty">Your plants will grow here.</div>')+'</div>'+(state.plants.length?'<a class="link side-bottom" href="#plants">View all plants ('+state.plants.length+')</a>':'')+'</section></div>';
+}
+function render(){
+ if(!state)return;nav();
+ const sampleBar=demo?'<div class="samplebar"><strong>Sample garden</strong><span>Explore care checks here. Sample edits reset on reload.</span></div>':'<div class="samplebar"><strong>Our shared garden</strong><span>'+ (listening?'Shared garden connected':'Connecting to live updates…')+'</span></div>';
+ const v=current();let view;
+ if(v==='today')view=today();
+ if(v==='plants')view='<section class="page-head"><div><div class="eyebrow">Shared collection</div><h1>Our plants</h1></div>'+action('add','＋ Add plant','small')+'</section><section class="plant-grid">'+(state.plants.map(card).join('')||'<div class="empty">Add your first plant to get started.</div>')+'</section>';
+ if(v==='report')view='<section class="page-head"><div><div class="eyebrow">'+html(calendarDate())+'</div><h1>Daily report</h1></div></section><section class="panel report-card"><div class="report">'+html(demo?sampleReport():state.report||'Your first garden report is on its way.')+'</div></section>';
+ main.innerHTML=sampleBar+view;drawArt(main);
+}
+function sampleReport(){
+ const tasks=dueTasks(); const lines=(ts,fn)=>ts.map(fn).join('\n')||'None.';
+ return 'Due today\n'+lines(tasks.filter(t=>!t.doneBy && t.date===dateKey()),t=>'• '+plantById(t.plantId)?.name+' — '+t.title)+'\n\nCompleted today\n'+lines(tasks.filter(t=>t.doneBy),t=>'• '+plantById(t.plantId)?.name+' — '+t.title+' · '+t.doneBy)+'\n\nMissed checks\n'+lines(tasks.filter(t=>!t.doneBy&&t.date<dateKey()),t=>'• '+t.title);
+}
+function modal(title,content){body.innerHTML='<div class="modal-head"><h2 class="dialog-title">'+html(title)+'</h2><button class="close" data-do="close" aria-label="Close">×</button></div>'+content;if(!editor.open)editor.showModal();drawArt(body);}
+function details(p){const c=profileOf(p);modal(p.name,thumbnail(p,'cover')+'<p class="muted">'+html(c.name||p.profile)+'</p><h3>Water</h3><p>'+html(c.water)+'</p><h3>Light</h3><p>'+html(c.light)+'</p>'+(c.source?.startsWith('https://')?'<a class="link" href="'+html(c.source)+'" target="_blank" rel="noopener noreferrer">Care reference</a>':'')+'<label class="field">Update photo<input type="file" accept="image/*" id="replace" data-id="'+html(p.id)+'"></label><p class="error" role="alert"></p>');}
+function add(){modal('Add a plant','<form id="add-form"><label class="field">Plant nickname<input name="name" maxlength="80" required placeholder="e.g. Kitchen basil"></label><label class="field">Plant photo<input id="upload" type="file" accept="image/*"></label><div id="photo-preview"></div>'+(state.analysis?action('identify','Identify from photo','small')+'<p class="hint">Sends this photo to Pl@ntNet for identification.</p>':'')+'<div id="matches" class="muted"></div><label class="field">Care profile<select name="profile" required><option value="">Choose a plant type</option>'+Object.entries(state.profiles).map(([k,p])=>'<option value="'+html(k)+'">'+html(p.name)+'</option>').join('')+'</select></label><p class="error" role="alert"></p><button class="btn">Add to garden</button></form>');}
+async function photo(file){if(!file)return '';if(!file.type.startsWith('image/'))throw new Error('Choose a photo from your phone.');const src=URL.createObjectURL(file);try{const image=new Image();image.src=src;await image.decode();const ratio=Math.min(1,900/Math.max(image.width,image.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(image.width*ratio));c.height=Math.max(1,Math.round(image.height*ratio));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.77);}catch{throw new Error('This photo could not be opened. Try a JPEG or PNG.')}finally{URL.revokeObjectURL(src)}}
+function showError(e){const dest=editor.open&&body.querySelector('.error');if(dest)dest.textContent=e.message;else toast(e.message);}
+document.addEventListener('click',async e=>{
+ const btn=e.target.closest('button');if(!btn)return;const a=btn.dataset.do;
+ try{
+ if(a==='preview'){startSample();render()} if(a==='retry')await refresh();
+ if(a==='close')editor.close();if(a==='add')add();
+ if(a==='enable'){await api('/api/enable',{});editor.close();await refresh();toast('Calendar and daily report enabled')}
+ if(a==='account')modal('Garden settings','<div class="account-area"><p>Signed in as <strong>'+html(state.user.name)+'</strong><br><span class="muted">'+html(state.user.email)+'</span></p><hr><p><strong>Calendar &amp; daily email</strong><br>'+ (state.calendar?'Connected to your garden.':'Connect Google to receive care events and a daily email report.')+'</p>'+action('enable',state.calendar?'Refresh reminders':'Enable reminders','small')+'</div>');
+ if(a==='logout'){await api('/api/logout',{});location.reload()}
+ if(btn.dataset.plant)details(plantById(btn.dataset.plant));
+ if(btn.dataset.task){const t=state.tasks.find(t=>String(t.id)===btn.dataset.task);btn.disabled=true;if(demo){t.doneBy=t.doneBy?null:'Sample gardener';render()}else{await api('/api/task',{id:t.id,done:!t.doneBy});await refresh()}}
+ if(a==='identify'){const image=body.querySelector('#photo-preview img');if(!image)throw new Error('Choose a photo first.');btn.disabled=true;btn.textContent='Identifying…';const {matches}=await api('/api/identify',{photo:image.src});const dest=body.querySelector('#matches');if(!dest)return;dest.innerHTML=matches?.length?'<p>Possible matches · Powered by Pl@ntNet</p>'+matches.map(m=>'<p>'+html(m.name)+' · '+Math.round(m.score*100)+'%'+(m.profile&&state.profiles[m.profile]?' '+action('choose-'+html(m.profile),'Use '+html(state.profiles[m.profile].name),'small'):'')+'</p>').join(''):'No match found. Choose a profile manually.';}
+ if(a?.startsWith('choose-'))body.querySelector('[name=profile]').value=a.slice(7);
+ }catch(err){showError(err)}finally{btn.disabled=false;if(a==='identify')btn.textContent='Identify from photo';}
+});
+let pendingPhoto;
+body.addEventListener('change',async e=>{
+ if(!['upload','replace'].includes(e.target.id))return;const input=e.target;const form=input.closest('form');const preview=body.querySelector('#photo-preview');if(preview)preview.replaceChildren();const f=input.files[0];if(!f)return;
+ const job=photo(f);pendingPhoto=job;if(form)form.querySelector('button:not([type])').disabled=true;
+ try{const data=await job;if(job!==pendingPhoto||!input.isConnected)return;
+ if(input.id==='upload'){const img=new Image();img.className='cover';img.alt='Chosen plant photo';img.src=data;preview.replaceChildren(img);}
+ else{const p=plantById(input.dataset.id);if(demo){p.photo=data;render()}else{await api('/api/photo',{id:p.id,photo:data});await refresh()}details(plantById(p.id));toast('Photo updated');}
+ }catch(err){showError(err)}finally{if(form&&job===pendingPhoto)form.querySelector('button:not([type])').disabled=false;}
+});
+body.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(f.id!=='add-form')return;const btn=f.querySelector('button:not([type])');btn.disabled=true;
+ try{const name=f.elements.name.value.trim();if(!name)throw new Error('Give your plant a nickname.');const data={name,profile:f.elements.profile.value,photo:body.querySelector('#photo-preview img')?.src||''};
+ if(demo){const id=String(Date.now());state.plants.push({...data,id});for(const [title,detail] of [['Check the soil',state.profiles[data.profile].water],['Check the light',state.profiles[data.profile].light]])state.tasks.push({id:id+title,plantId:id,date:dateKey(),title,detail,doneBy:null});render()}else{await api('/api/plants',data);await refresh()}
+ editor.close();toast(demo?'Plant added to the sample garden':'Plant added to your garden');}catch(err){showError(err)}finally{btn.disabled=false;}});
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!demo)refresh()});
+// Draw original botanical plates at the device's resolution.
+function drawArt(root){requestAnimationFrame(()=>root.querySelectorAll('[data-art]').forEach(drawPlate));}
+function drawPlate(c){
+ const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;const px=Math.min(devicePixelRatio||1,2);c.width=Math.round(w*px);c.height=Math.round(h*px);const ctx=c.getContext('2d');ctx.scale(px,px);
+ const key=c.dataset.art,hero=key==='hero';let seed=Array.from(key).reduce((a,s)=>a+s.charCodeAt(0),12);
+ function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+ const palette=hero?['#a4bb6c','#b8c982','#849e60','#dae5a4']:key.includes('basil')?['#517e49','#456e3f','#779951','#9caf60']:key.includes('snake')?['#325d42','#587e52','#6a8957','#8eaa65']:['#698240','#84994d','#465f39','#aabc66'];
+ if(!hero){ctx.fillStyle=key.includes('basil')?'#e3e5c2':key.includes('snake')?'#e0dcbf':'#d4dfc3';ctx.fillRect(0,0,w,h);}
+ const scale=hero?Math.min(h/220,w/285):Math.max(.5,Math.min(h/165,w/125));ctx.translate(hero?w*.48:w*.5,h*(hero?1.16:1.11));ctx.scale(scale,scale);
+ function leaf(x,y,angle,len,width){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-width*.20,-len*.15,-width*1.26,-len*.38,0,-len);ctx.bezierCurveTo(width*.15,-len*.84,width*1.15,-len*.34,0,0);ctx.fillStyle=palette[Math.floor(random()*palette.length)];ctx.fill();
+ ctx.strokeStyle=hero?'#426343':'#435835';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(width*.09,-len*.53,0,-len);ctx.stroke();
+ for(let i=1;i<=17;i++){const t=i/20;const broad=Math.sin(Math.PI*t)*width*.50;ctx.lineWidth=.4;for(const direction of [-1,1]){ctx.beginPath();ctx.moveTo(0,-len*t);ctx.quadraticCurveTo(direction*broad*.5,-len*(t+.05),direction*broad,-len*(t+.11));ctx.stroke()}}
+ ctx.restore();
+ }
+ function sprig(x,y,angle,len,num,leafsize){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.strokeStyle=hero?'#98ae6f':'#617449';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(4,-len*.48,0,-len);ctx.stroke();
+ for(let i=0;i<num;i++){const t=(i+.65)/(num+1);for(const d of [-1,1]){const a=d*(1.04-t*.42+random()*.13);const size=leafsize*(1-t*.36);leaf(2,-t*len+(d===1?5:0),a,size,size*.39)}}leaf(0,-len*.94,.08,leafsize*.64,leafsize*.24);ctx.restore();
+ }
+ if(key.includes('snake')){for(let i=0;i<10;i++)leaf((i-5)*5,0,(i-5)*.11,100+random()*75,9+random()*8);}
+ else if(hero){sprig(-35,0,-.77,167,4,59);sprig(-12,-3,-.19,222,5,63);sprig(10,0,.54,188,4,70);sprig(28,0,1.09,153,4,53);}
+ else{sprig(-9,0,-.55,110,3,48);sprig(1,0,-.12,152,4,46);sprig(9,0,.52,123,3,50);}
+}
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>drawArt(document),100)});
+if(!window.google?.script?.run){
+ startSample();render();
+ document.addEventListener('click',e=>{
+   if(e.target.closest('a[href="/auth/login"]')){e.preventDefault();toast('Open the hosted garden to sign in.');}
+ });
+}else refresh();
+</script>
+</body></html>
